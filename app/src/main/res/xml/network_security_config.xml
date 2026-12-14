@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <domain-config cleartextTrafficPermitted="true">
+    <domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">api-ste.rs.int</domain>
         <domain includeSubdomains="true">api-geo.rs.int</domain>
         <domain includeSubdomains="true">10.75.168.40</domain>
         <domain includeSubdomains="true">armis.ps</domain>
         <domain includeSubdomains="true">arm-is.prim.drsk.ru</domain>
-        <domain includeSubdomains="true">172.21.251.98</domain>
+        <domain includeSubdomains="true">10.75.232.54</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
     </domain-config>
 </network-security-config>
