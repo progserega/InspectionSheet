@@ -1,47 +1,49 @@
 apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-android-extensions'
-
 
 android {
-    compileSdkVersion 28
+    namespace = "ru.drsk.progserega.inspectionsheet"
+    compileSdk = 28
+    lint {
+        // Keep Play's target SDK check visible while photo and journal exports use legacy storage.
+        warning += 'ExpiredTargetSdkVersion'
+    }
     defaultConfig {
-        applicationId "ru.drsk.progserega.inspectionsheet"
-        minSdkVersion 17
-        targetSdkVersion 28
-        versionCode 9
-        versionName "0.6.6"
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+        applicationId = "ru.drsk.progserega.inspectionsheet"
+        minSdk = 17
+        targetSdk = 28
+        versionCode = 9
+        versionName = "0.6.6"
+        testInstrumentationRunner = "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
         // Write out the current schema of Room
         javaCompileOptions {
             annotationProcessorOptions {
-                arguments = ["room.schemaLocation": "$projectDir/schemas".toString()]
+                arguments["room.schemaLocation"] = file("schemas").absolutePath
             }
         }
     }
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 
     // used by Room, to test migrations
     sourceSets {
-        androidTest.assets.srcDirs += files("$projectDir/schemas".toString())
+        androidTest.assets.srcDir("schemas")
     }
     // Used by 'com.squareup.retrofit2:retrofit:2.7.1'
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
 }
 
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
-    implementation 'com.android.support:appcompat-v7:28.0.0-alpha3'
+    implementation 'com.android.support:appcompat-v7:28.0.0'
     implementation 'com.android.support.constraint:constraint-layout:1.1.2'
     implementation 'com.android.support:design:28.0.0'
     implementation 'com.android.support:support-vector-drawable:28.0.0'
@@ -66,12 +68,12 @@ dependencies {
     }
     //implementation 'com.squareup.okhttp3:logging-interceptor:3.5.0'
 
-    implementation 'com.android.support:support-v4:+'
-    testImplementation 'junit:junit:4.12'
+    implementation 'com.android.support:support-v4:28.0.0'
+    testImplementation 'junit:junit:4.13.2'
     // Optional -- Robolectric environment
     //testImplementation 'androidx.test:core:1.0.0'
     // Optional -- Mockito framework
-    testImplementation 'org.mockito:mockito-core:1.10.19'
+    testImplementation 'org.mockito:mockito-core:5.21.0'
 
 
     androidTestImplementation 'com.android.support.test:runner:1.0.2'
@@ -95,17 +97,11 @@ dependencies {
 
     //https://github.com/zfdang/android-multiple-images-selector
     //implementation 'com.zfdang.multiple-images-selector:multiple-images-selector:1.1.5'
-   // implementation 'com.facebook.fresco:fresco:2.3.0'
-    implementation 'com.facebook.fresco:fresco:1.11.0'
+    def fresco_version = "1.13.0"
+    implementation "com.facebook.fresco:fresco:$fresco_version"
     // For animated GIF support
-    implementation "com.facebook.fresco:animated-gif:1.11.0"
-//    // For WebP support, including animated WebP
-    implementation "com.facebook.fresco:webpsupport:1.11.0"
-    implementation "com.facebook.fresco:animated-webp:1.11.0"
-
-
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-}
-repositories {
-    mavenCentral()
+    implementation "com.facebook.fresco:animated-gif:$fresco_version"
+    // For WebP support, including animated WebP
+    implementation "com.facebook.fresco:webpsupport:$fresco_version"
+    implementation "com.facebook.fresco:animated-webp:$fresco_version"
 }

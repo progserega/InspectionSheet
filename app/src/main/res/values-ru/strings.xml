@@ -37,6 +37,16 @@
     <string name="defectCracksSupportsText">Трещины в опорах, гнилые опоры</string>
     <string name="endInspectionBt">Закончить осмотр</string>
     <string name="tower_number">№ опоры</string>
+    <string name="title_activity_bottom_navigation_test">Проверка нижней панели навигации</string>
+    <string name="title_home">Главная</string>
+    <string name="title_dashboard">Обзор</string>
+    <string name="title_notifications">Уведомления</string>
+    <string name="title_activity_test2">Тест 2</string>
+    <string name="title_activity_tower_deffects">Дефекты опоры</string>
+    <string name="title_activity_fullscreen_image">Просмотр фотографии</string>
+    <string name="dummy_button">Тестовая кнопка</string>
+    <string name="dummy_content">Тестовое содержимое</string>
+    <string name="title_activity_group_add_transfrmer_deffect">Групповое добавление дефектов трансформатора</string>
     <string name="save">Сохранить</string>
     <string name="inspection">Осмотр</string>
     <string name="export_results">Экспорт результатов</string>

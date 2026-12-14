@@ -176,36 +176,21 @@ public class InspectTransformer extends AppCompatActivity implements
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        // получим идентификатор выбранного пункта меню
         int id = item.getItemId();
-        // Операции для выбранного пункта меню
-        switch (id) {
-            case R.id.transformer_menu_add_t1:
-                // Toast.makeText(this, id, Toast.LENGTH_SHORT).show();
-                onAddTramsformerMenuClick(1);
-                return true;
-            case R.id.transformer_menu_add_t2:
-                // Toast.makeText(this, id, Toast.LENGTH_SHORT).show();
-                onAddTramsformerMenuClick(2);
-                return true;
-            case R.id.transformer_menu_add_t3:
-                // Toast.makeText(this, id, Toast.LENGTH_SHORT).show();
-                onAddTramsformerMenuClick(3);
-                return true;
-            case R.id.transformer_menu_switch:
-                onSwitchInspectionsMenuClick();
-
-                return true;
-
-            case android.R.id.home:
-                onBackPressed();
-                return true;
-
-
-            default:
-                return super.onOptionsItemSelected(item);
+        if (id == R.id.transformer_menu_add_t1) {
+            onAddTramsformerMenuClick(1);
+        } else if (id == R.id.transformer_menu_add_t2) {
+            onAddTramsformerMenuClick(2);
+        } else if (id == R.id.transformer_menu_add_t3) {
+            onAddTramsformerMenuClick(3);
+        } else if (id == R.id.transformer_menu_switch) {
+            onSwitchInspectionsMenuClick();
+        } else if (id == android.R.id.home) {
+            onBackPressed();
+        } else {
+            return super.onOptionsItemSelected(item);
         }
-
+        return true;
     }
 
 

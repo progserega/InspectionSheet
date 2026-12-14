@@ -40,7 +40,7 @@ public class ImageRecyclerViewAdapter extends RecyclerView.Adapter< ImageRecycle
 
 
     @Override
-    public void onBindViewHolder(final ViewHolder holder, final int position) {
+    public void onBindViewHolder(final ViewHolder holder, int position) {
         final ImageItem imageItem = mValues.get(position);
         holder.mItem = imageItem;
 
@@ -78,13 +78,16 @@ public class ImageRecyclerViewAdapter extends RecyclerView.Adapter< ImageRecycle
         holder.mView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Log.d(TAG, "onClick: " + holder.mItem.toString());
+                int currentPosition = holder.getAdapterPosition();
+                if (currentPosition == RecyclerView.NO_POSITION) {
+                    return;
+                }
                 if(!holder.mItem.isCamera()) {
                     if(!ImageListContent.isImageSelected(imageItem.path)) {
                         // just select one new image, make sure total number is ok
                         if(ImageListContent.SELECTED_IMAGES.size() < SelectorSettings.mMaxImageNumber) {
                             ImageListContent.toggleImageSelected(imageItem.path);
-                            notifyItemChanged(position);
+                            notifyItemChanged(currentPosition);
                         } else {
                             // set flag
                             ImageListContent.bReachMaxNumber = true;
@@ -92,7 +95,7 @@ public class ImageRecyclerViewAdapter extends RecyclerView.Adapter< ImageRecycle
                     } else {
                         // deselect
                         ImageListContent.toggleImageSelected(imageItem.path);
-                        notifyItemChanged(position);
+                        notifyItemChanged(currentPosition);
                     }
                 } else {
                     // do nothing here, listener will launch camera to capture image
