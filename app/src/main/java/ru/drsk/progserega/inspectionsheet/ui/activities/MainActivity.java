@@ -139,32 +139,19 @@ public class MainActivity extends AppCompatActivity implements IProgressListener
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        // получим идентификатор выбранного пункта меню
         int id = item.getItemId();
-        // Операции для выбранного пункта меню
-        switch (id) {
-            case R.id.menu_settings:
-                // Toast.makeText(this, "SettingsActivity", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(this, SettingsActivity.class);
-                startActivity(intent);
-                return true;
-            case R.id.menu_about:
-                Intent intentAbout = new Intent(this, About.class);
-                startActivity(intentAbout);
-                //   Toast.makeText(this, "About", Toast.LENGTH_SHORT).show();
-                return true;
-
-            case R.id.menu_journal:
-                Intent intentJournal = new Intent(this, Journal.class);
-                startActivity(intentJournal);
-                return true;
-            case R.id.menu_clear:
-                clearDBData();
-                return true;
-            default:
-                return super.onOptionsItemSelected(item);
+        if (id == R.id.menu_settings) {
+            startActivity(new Intent(this, SettingsActivity.class));
+        } else if (id == R.id.menu_about) {
+            startActivity(new Intent(this, About.class));
+        } else if (id == R.id.menu_journal) {
+            startActivity(new Intent(this, Journal.class));
+        } else if (id == R.id.menu_clear) {
+            clearDBData();
+        } else {
+            return super.onOptionsItemSelected(item);
         }
-
+        return true;
     }
 
 

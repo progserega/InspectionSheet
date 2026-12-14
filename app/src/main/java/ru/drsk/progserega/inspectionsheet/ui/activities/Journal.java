@@ -79,21 +79,15 @@ public class Journal extends AppCompatActivity implements JournalContract.View {
     }
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        // получим идентификатор выбранного пункта меню
         int id = item.getItemId();
-        // Операции для выбранного пункта меню
-        switch (id) {
-            case android.R.id.home:
-                onBackPressed();
-                return true;
-
-            case R.id.journal_menu_send:
-                presenter.sendJournalMenuSelected();
-                return true;
-
-            default:
-                return super.onOptionsItemSelected(item);
+        if (id == android.R.id.home) {
+            onBackPressed();
+        } else if (id == R.id.journal_menu_send) {
+            presenter.sendJournalMenuSelected();
+        } else {
+            return super.onOptionsItemSelected(item);
         }
+        return true;
     }
 
     @Override

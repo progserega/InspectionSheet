@@ -36,7 +36,7 @@ public class FolderRecyclerViewAdapter extends RecyclerView.Adapter< FolderRecyc
     }
 
     @Override
-    public void onBindViewHolder(final ViewHolder holder, final int position) {
+    public void onBindViewHolder(final ViewHolder holder, int position) {
         FolderItem folderItem = mValues.get(position);
         holder.mItem = folderItem;
         holder.folderName.setText(folderItem.name);
@@ -54,13 +54,17 @@ public class FolderRecyclerViewAdapter extends RecyclerView.Adapter< FolderRecyc
         holder.mView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Log.d(TAG, "onClick: " + holder.mItem.toString());
-                // pass the selected result to FolderListContent
+                int currentPosition = holder.getAdapterPosition();
+                if (currentPosition == RecyclerView.NO_POSITION) {
+                    return;
+                }
                 int previousSelectedIndex = FolderListContent.selectedFolderIndex;
-                FolderListContent.setSelectedFolder(holder.mItem, position);
-                // we should notify previous item and current time to change
-                notifyItemChanged(previousSelectedIndex);
-                notifyItemChanged(position);
+                FolderListContent.setSelectedFolder(holder.mItem, currentPosition);
+                if (previousSelectedIndex >= 0 && previousSelectedIndex < getItemCount()
+                        && previousSelectedIndex != currentPosition) {
+                    notifyItemChanged(previousSelectedIndex);
+                }
+                notifyItemChanged(currentPosition);
                 if (null != mListener) {
                     // Notify the active callbacks interface (the activity, if the
                     // fragment is attached to one) that an item has been selected.

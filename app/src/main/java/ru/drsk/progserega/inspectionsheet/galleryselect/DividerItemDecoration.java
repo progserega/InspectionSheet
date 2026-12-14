@@ -9,6 +9,7 @@ import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.view.View;
 
+import ru.drsk.progserega.inspectionsheet.R;
 
 /**
  * Created by zfdang on 2016-3-16.
@@ -22,15 +23,14 @@ public class DividerItemDecoration extends RecyclerView.ItemDecoration {
 
     private int mOrientation;
 
-    public final int[] ATTRS = {android.R.attr.listDivider};
     private Drawable mDivider;
     private int mHeight;
     private int mWidth;
 
     public DividerItemDecoration(Context context, int orientation, int dividerDrawableRes) {
         if(dividerDrawableRes == 0){
-            final TypedArray a = context.obtainStyledAttributes(ATTRS);
-            mDivider = a.getDrawable(0);
+            final TypedArray a = context.obtainStyledAttributes(R.styleable.GalleryDivider);
+            mDivider = a.getDrawable(R.styleable.GalleryDivider_android_listDivider);
             a.recycle();
             mHeight = mDivider.getIntrinsicHeight();
             mWidth = mDivider.getIntrinsicWidth();

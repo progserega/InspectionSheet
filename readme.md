@@ -1,5 +1,27 @@
 # InspectionSheet
 
+## Настройка сборки
+
+Проект использует Android Gradle Plugin 9.5.3 и Gradle 9.9.3. Сборка проверена на JDK 25 из Android Studio.
+
+1. В Android Studio откройте **File → Settings → Build, Execution, Deployment → Build Tools → Gradle**.
+2. В поле **Gradle JDK** выберите встроенный JDK 25 (каталог `jbr` в папке Android Studio) и примените настройки.
+3. Выполните **File → Sync Project with Gradle Files**.
+
+Установите Android SDK Platform 28 и Build Tools 36.0.0 через SDK Manager.
+Для сборки в PowerShell из корня проекта выполните следующие команды, указав свой путь к JDK.
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+.\gradlew.bat clean build
+```
+
+Для сборки только отладочного APK выполните `.\gradlew.bat :app:assembleDebug`.
+Готовый файл находится в `app/build/outputs/apk/debug/app-debug.apk`.
+
+Приложение сохраняет `minSdk 17` и `targetSdk 28`. Экспорт журнала и выбор фото используют старую модель доступа к файлам.
+Проверка Lint `ExpiredTargetSdkVersion` выдаёт предупреждение. Для публикации в Google Play потребуется обновить работу с файлами и целевую версию Android.
+
 ## Список изменений 
 
 ### 0.6.6
