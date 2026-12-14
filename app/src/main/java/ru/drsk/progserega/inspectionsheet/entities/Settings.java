@@ -8,10 +8,10 @@ public class Settings {
     public static final String SP_ID = "sp_id";
     public static final String RES_ID = "res_id";
     public static final String SERVER_URL = "server_url";
-    public static final String SERVER_URL_VALUE = "http://arm-is.prim.drsk.ru";
+    public static final String SERVER_URL_VALUE = "https://arm-is.prim.drsk.ru";
 
     public static final String SERVER_ALT_URL = "server_alt_url";
-    public static final String SERVER_ALT_URL_VALUE = "http://172.21.251.98";
+    public static final String SERVER_ALT_URL_VALUE = "http://10.75.232.44";
 
     private String fio;
     private String position;
